@@ -3,3 +3,4 @@
 double Constant::output() const {
     return x_;
 }
+

@@ -7,3 +7,4 @@ double Integrator::output() const{
 void Integrator::step(double step_size){
     x_ += input(0) * step_size;
 }
+

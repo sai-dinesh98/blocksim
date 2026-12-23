@@ -27,13 +27,17 @@ int main(){
 
 
         s1->connect(0, r1);
+
         s1->connect(1, i1);
+
         i1->connect(0, s1);
+
+        m.validate();
 
         for (int i = 0; i <= lround(t_end / h); i++){
             double t = i * h;
             cout << "t : " << t << "\t x : " << i1->output() << endl;
-            i1->step(h);
+            m.step(h);
         }
         return 0;
     }
