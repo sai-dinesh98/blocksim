@@ -7,9 +7,7 @@ void Block::connect(size_t port, Block* block){
 }
 
 double Block::input(size_t port) const {
-    if (inputs_.at(port) == nullptr){
-        throw std::runtime_error(name_ + " Port : " + std::to_string(port) + " is not connected!");
-    }
+    port_check(port);
     return inputs_.at(port)->output();
 }
 
@@ -19,8 +17,12 @@ void Block::describe() const {
 
 void Block::validate() const {
     for(std::size_t i = 0; i < inputs_.size(); i++){
-        if (inputs_.at(i) == nullptr){
-            throw std::runtime_error(name_ + " Port : " + std::to_string(i) + " is not connected!");
-        }
+        port_check(i);
+    }
+}
+
+void Block::port_check(size_t port) const{
+    if (inputs_.at(port) == nullptr){
+        throw std::runtime_error(name_ + "Port : " + std::to_string(port) + " is not connected!");
     }
 }

@@ -6,6 +6,7 @@ class Block {
     std::string name_;
     std::string type_;
     std::vector<Block*> inputs_;
+    void port_check(size_t) const;
     public:
         virtual ~Block() = default;
         Block(const Block&) = delete;
