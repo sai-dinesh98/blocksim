@@ -7,7 +7,10 @@ Block* Model::add(std::unique_ptr<Block> block){
 
 void Model::step(double step_size){
     for (auto& block : blocks_){
-        block->step(step_size);
+        block->compute();
+    }
+    for (auto& block : blocks_){
+        block->update(step_size);
     }
 }
 

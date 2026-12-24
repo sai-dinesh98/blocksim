@@ -10,17 +10,19 @@ add_library(blocksim STATIC
             src/model.cpp 
             src/sum.cpp)
 
+add_library(project_warings INTERFACE)
+target_compile_options(project_warings INTERFACE -Wall -Wextra -Wshadow -Wconversion)
+
 target_include_directories(blocksim PUBLIC include)
 target_compile_features(blocksim PUBLIC cxx_std_20)
-target_compile_options(blocksim PRIVATE -Wall -Wextra -Wshadow -Wconversion)
+target_link_libraries(blocksim PRIVATE project_warings)
 
 add_executable(sim main.cpp)
 add_executable(gain_demo gain_demo.cpp)
+add_executable(oscillator oscillator.cpp)
 
 
-target_link_libraries(sim PRIVATE blocksim)
-target_link_libraries(gain_demo PRIVATE blocksim)
+target_link_libraries(sim PRIVATE blocksim project_warings)
+target_link_libraries(gain_demo PRIVATE blocksim project_warings)
+target_link_libraries(oscillator PRIVATE blocksim project_warings)
 
-
-target_compile_options(sim PRIVATE -Wall -Wextra -Wshadow -Wconversion)
-target_compile_options(gain_demo PRIVATE -Wall -Wextra -Wshadow -Wconversion)

@@ -4,7 +4,9 @@ double Integrator::output() const{
     return x_;
 }
 
-void Integrator::step(double step_size){
-    x_ += input(0) * step_size;
+void Integrator::compute(){
+    dx_ = input(0);
 }
-
+void Integrator::update(double h){
+    x_ += dx_ * h;
+}
