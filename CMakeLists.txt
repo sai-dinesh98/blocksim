@@ -8,7 +8,9 @@ add_library(blocksim STATIC
             src/gain.cpp 
             src/integrator.cpp 
             src/model.cpp 
-            src/sum.cpp)
+            src/sum.cpp
+            src/function.cpp
+            src/product.cpp)
 
 add_library(project_warings INTERFACE)
 target_compile_options(project_warings INTERFACE -Wall -Wextra -Wshadow -Wconversion)

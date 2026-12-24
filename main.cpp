@@ -2,10 +2,13 @@
 #include <stdexcept>
 #include <memory>
 #include <cmath>
+#include <functional>
 #include "constant.h"
 #include "sum.h"
 #include "integrator.h"
 #include "model.h"
+#include "function.h"
+
 
 
 using namespace std;
@@ -20,6 +23,9 @@ int main(){
         Block* r1 = m.add(make_unique<Constant>("r1", 1));
         Block* s1 = m.add(make_unique<Sum>("s1"));
         Block* i1 = m.add(make_unique<Integrator>("i1", x0));
+
+        //cos block
+        // Block* c = m.add(std::make_unique<Function>("cos_theta", [](double u) { return std::cos(u);}));
 
         r1->describe();
         s1->describe();
