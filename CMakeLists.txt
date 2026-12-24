@@ -22,9 +22,10 @@ target_link_libraries(blocksim PRIVATE project_warings)
 add_executable(sim main.cpp)
 add_executable(gain_demo gain_demo.cpp)
 add_executable(oscillator oscillator.cpp)
+add_executable(robot robot.cpp)
 
 
 target_link_libraries(sim PRIVATE blocksim project_warings)
 target_link_libraries(gain_demo PRIVATE blocksim project_warings)
 target_link_libraries(oscillator PRIVATE blocksim project_warings)
-
+target_link_libraries(robot PRIVATE blocksim project_warings)
