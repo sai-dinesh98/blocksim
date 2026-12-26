@@ -20,7 +20,7 @@ int main(){
         
         Model m;
 
-        Block* r1 = m.add(make_unique<Constant>("r1", 1));
+        Block* r1 = m.add(make_unique<Constant>("r1", 1.0));
         Block* s1 = m.add(make_unique<Sum>("s1"));
         Block* i1 = m.add(make_unique<Integrator>("i1", x0));
 
@@ -33,16 +33,14 @@ int main(){
 
 
         s1->connect(0, r1);
-
         s1->connect(1, i1);
-
         i1->connect(0, s1);
 
         m.validate();
 
         for (int i = 0; i <= lround(t_end / h); i++){
             double t = i * h;
-            cout << "t : " << t << "\t x : " << i1->output() << endl;
+            cout << "t : " << t << "\t x : " << i1->output().at(0) << endl;
             m.step(h);
         }
         return 0;

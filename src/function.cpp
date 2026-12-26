@@ -1,5 +1,10 @@
 #include "function.h"
 
-double Function::output() const {
-    return f_(input(0));
+Signal Function::output() const {
+    Signal s = input(0);
+    for (double& v : s){
+        v = f_(v);
+    }
+
+    return s;
 }

@@ -1,6 +1,5 @@
 #include "constant.h"
 
-double Constant::output() const {
+Signal Constant::output() const {
     return x_;
 }
-

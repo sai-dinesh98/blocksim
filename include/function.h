@@ -1,3 +1,4 @@
+#pragma once
 #include "block.h"
 #include <functional>
 #include <stdexcept>
@@ -8,5 +9,5 @@ class Function : public Block{
         explicit Function(std::string name, std::function<double(double)> f) : Block(name, "Function", 1), f_(std::move(f)) {
             if (!f_) throw std::invalid_argument("Function Block '"+ name + "' was given empty function");
         }
-        double output() const override;
+        Signal output() const override;
 };

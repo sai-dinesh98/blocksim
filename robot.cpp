@@ -62,7 +62,7 @@ int main(){
         if (!out) throw std::runtime_error("could not open robot.csv");
         out << "t,x,y,theta\n";
         for (int i = 0; i <= std::lround(t_end / h); i++){
-            out << i*h << "," << x->output() << "," << y->output() << "," << th->output() << "\n";
+            out << i*h << "," << x->output().at(0) << "," << y->output().at(0) << "," << th->output().at(0) << "\n";
             m.step(h);
         }
         return 0;

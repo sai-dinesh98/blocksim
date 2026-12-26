@@ -4,5 +4,5 @@
 class Sum : public Block {
     public:
         explicit Sum(std::string name): Block(name, "Sum", 2){}
-        double output() const override;
+        Signal output() const override;
 };

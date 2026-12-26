@@ -35,7 +35,7 @@ int main(){
 
         out << "t,x,v\n";
         for (int i = 0; i <= static_cast<int>(std::lround(t_end/h)); i++){
-            out << i*h << "," << ix->output() << "," << iv->output() << "\n";
+            out << i*h << "," << ix->output().at(0) << "," << iv->output().at(0) << "\n";
             m.step(h);
         }
         return 0;

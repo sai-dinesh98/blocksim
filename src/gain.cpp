@@ -1,6 +1,11 @@
 #include "gain.h"
 
-double Gain::output() const{
-    return input(0) * gain_;
+
+Signal Gain::output() const{
+    Signal s = input(0);
+    for (double& v : s){
+        v *= gain_;
+    }
+    return s;
 }
 

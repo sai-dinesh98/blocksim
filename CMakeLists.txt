@@ -1,4 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 project(blocksim LANGUAGES CXX)
 
@@ -10,7 +11,8 @@ add_library(blocksim STATIC
             src/model.cpp 
             src/sum.cpp
             src/function.cpp
-            src/product.cpp)
+            src/product.cpp
+            src/signal.cpp)
 
 add_library(project_warings INTERFACE)
 target_compile_options(project_warings INTERFACE -Wall -Wextra -Wshadow -Wconversion)

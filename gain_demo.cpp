@@ -32,7 +32,7 @@ int main(){
         g2->connect(0, r2);
         c->connect(0, r2);
 
-        cout << "Output of p : " << p1->output() << endl;
+        std::cout << "Output of p : " << p1->output().at(0) << endl;
 
         return 0;
     }
