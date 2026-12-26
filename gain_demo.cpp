@@ -8,31 +8,27 @@
 #include "model.h"
 #include "function.h"
 #include "product.h"
+#include "selector.h"
 
 
 using namespace std;
 
 int main(){
     try {
-        Model m2;
+        Model m;
+        
+        Block* c = m.add(make_unique<Constant>("c1", Signal{10, 20, 30}));
+        Block* s = m.add(make_unique<Selector>("s1", vector<size_t>{2, 5}));
 
-        Block* r2 = m2.add(make_unique<Constant>("r2", 2));
-        Block* r3 = m2.add(make_unique<Constant>("r2", 3));
-        Block* g2 = m2.add(make_unique<Gain>("g1", 5));
-        Block* c = m2.add(make_unique<Function>("cos_theta", [](double u) { return std::cos(u); }));
-        Block* p1 = m2.add(make_unique<Product>("multiply"));
+        s->connect(0, c);
 
-        p1->connect(0, r2);
-        p1->connect(1, r3);
+        m.step(0.1);
 
-        r2->describe();
-        g2->describe();
-        c->describe();
-
-        g2->connect(0, r2);
-        c->connect(0, r2);
-
-        std::cout << "Output of p : " << p1->output().at(0) << endl;
+        for(double v : s->output()){
+            cout << "result : " << v << "\t";
+        }
+        cout << "\n";
+        
 
         return 0;
     }

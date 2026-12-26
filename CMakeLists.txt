@@ -12,7 +12,8 @@ add_library(blocksim STATIC
             src/sum.cpp
             src/function.cpp
             src/product.cpp
-            src/signal.cpp)
+            src/signal.cpp
+            src/selector.cpp)
 
 add_library(project_warings INTERFACE)
 target_compile_options(project_warings INTERFACE -Wall -Wextra -Wshadow -Wconversion)
