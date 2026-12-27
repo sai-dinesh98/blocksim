@@ -13,7 +13,8 @@ add_library(blocksim STATIC
             src/function.cpp
             src/product.cpp
             src/signal.cpp
-            src/selector.cpp)
+            src/selector.cpp
+            src/gotogoal.cpp)
 
 add_library(project_warings INTERFACE)
 target_compile_options(project_warings INTERFACE -Wall -Wextra -Wshadow -Wconversion)
@@ -25,7 +26,7 @@ target_link_libraries(blocksim PRIVATE project_warings)
 add_executable(sim main.cpp)
 add_executable(gain_demo gain_demo.cpp)
 add_executable(oscillator oscillator.cpp)
-add_executable(robot robot.cpp)
+add_executable(robot robot_goto.cpp)
 
 
 target_link_libraries(sim PRIVATE blocksim project_warings)
