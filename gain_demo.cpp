@@ -1,6 +1,7 @@
 #include <iostream>
 #include <memory>
 #include <cmath>
+#include <utility>
 
 #include "block.h"
 #include "constant.h"
@@ -9,6 +10,7 @@
 #include "function.h"
 #include "product.h"
 #include "selector.h"
+#include "inport.h"
 
 
 using namespace std;
@@ -17,17 +19,20 @@ int main(){
     try {
         Model m;
         
-        Block* c = m.add(make_unique<Constant>("c1", Signal{10, 20, 30}));
-        Block* s = m.add(make_unique<Selector>("s1", vector<size_t>{2, 5}));
+        
+        Inport* in1 = m.add(std::make_unique<Inport>("in1", 2.0));
+        Block* g = m.add(make_unique<Gain>("g1", 5.0));
+        
 
-        s->connect(0, c);
+        in1->set({5.0, 3.0});
+        
+        g->connect(0, in1);
+
+        
 
         m.step(0.1);
 
-        for(double v : s->output()){
-            cout << "result : " << v << "\t";
-        }
-        cout << "\n";
+        cout << g->output().at(0) << endl;
         
 
         return 0;

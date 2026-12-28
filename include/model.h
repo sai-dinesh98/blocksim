@@ -7,7 +7,12 @@
 class Model{
     std::vector<std::unique_ptr<Block>> blocks_;
     public:
-        Block* add(std::unique_ptr<Block> block);
+        template <typename T>
+        T* add(std::unique_ptr<T> block){
+            T* raw = block.get();
+            blocks_.push_back(std::move(block));
+            return raw;
+        }
         void step(double);
         void validate() const;
 };
